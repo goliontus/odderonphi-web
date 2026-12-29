@@ -1,0 +1,35 @@
+/* Layout repairs over the exported pages (26 Dec 2026, #4842): no empty stretches, nothing over the address, readable small text. */
+section.page-section[data-section-theme="dark"] > .section-border .section-background,
+section.page-section[data-section-theme="dark-bold"] > .section-border .section-background,
+section.page-section[data-section-theme="dark"] .section-background,
+section.page-section[data-section-theme="dark-bold"] .section-background { background-color: #66633a !important; }
+/* long text pages: the card is as wide as its text */
+.kk-legal, .kk-delete, .kk-rev { max-width: 780px !important; }
+.kk-legal__section p, .kk-legal__section li, .kk-delete__section p, .kk-delete__section li, .kk-rev__section p, .kk-rev__section li { max-width: none !important; }
+.kk-rev table { display: block; max-width: 100%; overflow-x: auto; }
+.kk-rev code, .kk-legal code { overflow-wrap: anywhere; }
+/* small print that was too faint */
+.kk-stat__crumbs, .kk-wik__crumbs, .kk-stat__footer, .kk-rev__compact, .kk-home__widget-note, .kk-home__footer, .ar-hold__contact, .ar-hold__credit,
+.kk-delete__footer, .kk-legal__footer, .kk-wik__note, .kk-rev__card-sub { opacity: 1 !important; }
+.kk-home__widget-note, .ar-hold__contact, .ar-hold__contact a { color: #583b1f !important; }
+/* the account deletion page: no empty rows after the form */
+.fe-6a69f6edae86b9150309f37a { grid-template-rows: none !important; grid-auto-rows: auto !important; row-gap: 0 !important; }
+.fe-block-3239c5d4e6fbefdd4a27 { padding-bottom: 60px; }
+@media (max-width: 767px) {
+  .fluid-engine { display: flex !important; flex-direction: column; gap: 24px !important; padding: 0 var(--sqs-mobile-site-gutter, 6vw); box-sizing: border-box; }
+  .fluid-engine > .fe-block { width: 100%; flex: 0 0 auto; }
+  .fe-block-0290d612c6c363e8f228 { height: 260px; }
+  #sections > .page-section:first-child, main .page-section:first-of-type { padding-top: 96px !important; }
+  /* the wave at the foot runs under the address, not through it */
+  footer .page-section { padding-bottom: 84px !important; }
+  footer .page-section .content-wrapper { padding-top: 0 !important; }
+}
+.kk-mom ul li { display: flex; align-items: baseline; }
+.kk-mom ul li b { flex: 0 0 auto; }
+@media (max-width: 767px) {
+  .page-section:has(.fe-block-8615f8c52737cfa91ad8) .fluid-engine { padding-top: 28px; padding-bottom: 40px; }
+}
+.kk-home [style*="opacity"], .kk-wik [style*="opacity"], .kk-delete [style*="opacity"], .kk-legal [style*="opacity"], .kk-rev [style*="opacity"], .kk-rev [class*="note"], .kk-rev [class*="sub"], .kk-rev [class*="desc"], .kk-rev [class*="meta"], .ar-hold [style*="opacity"], .ar-hold [class*="credit"] { opacity: 1 !important; }
+.kk-rev { overflow-wrap: anywhere; }
+.kk-rev span, .ar-hold figcaption, figcaption[style*="opacity"] { opacity: 1 !important; }
+.kk-rev code { white-space: normal !important; word-break: break-all; }
